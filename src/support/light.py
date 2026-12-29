@@ -29,6 +29,8 @@ def prepare(source: Path, target: Path) -> None:
     m.normalizer_spec.precompiled_charsmap = base64.b64decode(next(n["precompiled_charsmap"] for n in steps if "precompiled_charsmap" in n))
     m.normalizer_spec.add_dummy_prefix = m.normalizer_spec.remove_extra_whitespaces = m.normalizer_spec.escape_whitespaces = True
     (target / "words.model").write_bytes(m.SerializeToString())
+    for f in target.iterdir():
+        f.chmod(0o644)  # onnx makes its file private, but in Docker the service runs as another user than the one who builds
 
 
 class LightModel:

@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: docker build -t support-demo .
       - run: docker run -d --name demo -p 10000:10000 --memory 512m --cpus 0.1 support-demo
-      - run: for i in $(seq 240); do curl -fs localhost:10000/demo/health | grep '"ok"' && exit 0; sleep 1; done; docker logs demo; exit 1
+      - run: for i in $(seq 240); do curl -fs localhost:10000/demo/health | grep '"ok"' && exit 0; [ "$(docker inspect -f '{{.State.Running}}' demo)" = true ] || break; sleep 1; done; docker logs demo; exit 1
       - name: Six visitors, each with a private copy
         run: python3 demo/check.py http://localhost:10000 6
       - run: docker stats --no-stream demo; test "$(docker inspect -f '{{.State.OOMKilled}}' demo)" = false
