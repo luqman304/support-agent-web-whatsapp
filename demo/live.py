@@ -33,6 +33,7 @@ from support.db import Db
 from support.knowledge import Embedder
 from support.look import e, table
 
+from . import known
 from .rooms import Page, Room, Rooms
 
 NUMBERED = {"messages": "n", "events": "id", "outbox": "id"}  # tables that count by themselves, and the column
@@ -243,13 +244,18 @@ def create(uri: str, folder: Path, embed: Embedder, url: str, key: str = "", dai
     return rooms, prepare
 
 
-def main() -> None:
-    port = int(os.environ.get("PORT", "8053"))
-    url = (os.environ.get("PUBLIC_URL") or os.environ.get("RENDER_EXTERNAL_URL") or f"http://127.0.0.1:{port}").rstrip("/")
+def setup(url: str) -> tuple[Rooms, Callable[[], None]]:
     folder = Path(tempfile.mkdtemp(prefix="support-demo-"))
     postgres = temporary_postgres(folder)
     embed = Embedder(os.environ.get("FASTEMBED_CACHE", ""), os.environ.get("SEARCH_MODEL_FOLDER", ""))
-    rooms, prepare = create(postgres.get_uri(), folder, embed, url, os.environ.get("ANTHROPIC_API_KEY", ""), float(os.environ.get("DEMO_DAILY_USD", "1")))
+    return create(postgres.get_uri(), folder, embed, url, os.environ.get("ANTHROPIC_API_KEY", ""), float(os.environ.get("DEMO_DAILY_USD", "1")))
+
+
+def main() -> None:
+    port = int(os.environ.get("PORT", "8053"))
+    url = (os.environ.get("PUBLIC_URL") or os.environ.get("RENDER_EXTERNAL_URL") or f"http://127.0.0.1:{port}").rstrip("/")
+    known.use(known.load())
+    rooms, prepare = setup(url)
     threading.Thread(target=prepare, daemon=True).start()
     print(f"Open {url}", flush=True)
     uvicorn.run(rooms, host="0.0.0.0" if os.environ.get("PORT") else "127.0.0.1", port=port, log_level="warning", proxy_headers=True, forwarded_allow_ips="*")

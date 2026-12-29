@@ -7,6 +7,7 @@ import numpy as np
 from fastembed import TextEmbedding
 from tokenizers import Tokenizer
 
+from demo import known
 from sandbox.vendors import CONVERSATIONS
 from shop.site import PRODUCTS
 from support import settings
@@ -17,7 +18,7 @@ from tests.conftest import CACHE
 ODD = ["Où est ma commande n° 10234 ? 😀 «Été»", "ｆｕｌｌ width ﬁne", "  two  spaces\n\tand tab ", "中文 mixed العربية", "", "a" * 300]
 
 
-def test_same_words_and_same_vectors(tmp_path):
+def test_same_words_and_same_vectors(tmp_path, monkeypatch):
     cache = os.environ.get("FASTEMBED_CACHE") or (str(CACHE) if CACHE.exists() else None)
     original = TextEmbedding(MODEL, cache_dir=cache, threads=4)
     source = Path(original.model._model_dir)
@@ -31,3 +32,15 @@ def test_same_words_and_same_vectors(tmp_path):
     some = every[::4] + ODD
     a, b = (np.array(list(m.embed(some))) for m in (original, light))
     assert np.min(np.sum(a * b, axis=1) / np.linalg.norm(a, axis=1) / np.linalg.norm(b, axis=1)) > 0.9999
+
+    # the demo computes its sample texts once and looks them up afterwards
+    monkeypatch.setattr(LightModel, "embed", known.compute)
+    stored = {}
+    known.use(stored, learn=True)
+    first = np.array(list(light.embed(some)))
+    known.use(stored)
+    assert np.allclose(first, b) and len(stored) == len(set(some))
+    light.embed(["a visitor's question"])
+    assert len(stored) == len(set(some))  # not kept
+    light.session = None
+    assert np.array_equal(first, np.array(light.embed(some)))  # nothing is computed

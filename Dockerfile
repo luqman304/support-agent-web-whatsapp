@@ -26,7 +26,10 @@ RUN pip install --no-cache-dir -e '.[demo]'
 COPY sandbox ./sandbox
 COPY tests/conversations.json ./tests/conversations.json
 COPY demo ./demo
+RUN python -m compileall -q src sandbox shop demo && mkdir ready && chown app ready
 USER app
+# What a slow server would have to compute at every start.
+RUN python -m demo.known
 ENV PORT=10000
 EXPOSE 10000
 CMD ["python", "-m", "demo.live"]
