@@ -6,6 +6,8 @@ Website and WhatsApp share one conversation. French and English.
 
 The shop, **Rocaille**, its products, orders and customers are fictional.
 
+**Live:** https://support-agent-web-whatsapp.onrender.com (free hosting: the first visit can take a minute)
+
 ## What it looks like
 
 ![The chat on the shop page: an order is found after the email address was checked, and the return period comes with its source](docs/screens/chat.jpg)
@@ -14,7 +16,7 @@ The shop, **Rocaille**, its products, orders and customers are fictional.
 |---|---|---|
 | ![The same assistant on a phone, booking a call](docs/screens/phone.jpg) | ![A colleague takes over](docs/screens/staff.jpg) | ![Staff pages on a phone](docs/screens/staff-phone.jpg) |
 
-These are screens of the public demo, running on a laptop. WhatsApp, Slack and Google are stand-ins there, and a simple program with fixed rules writes the replies instead of an AI.
+These are screens of the live demo. WhatsApp, Slack and Google are stand-ins there, and a simple program with fixed rules writes the replies instead of an AI.
 
 ## How it works
 
@@ -108,16 +110,18 @@ http://127.0.0.1:8030/admin, any name, password `sandbox-admin`.
 Without an AI key, a [simple program with fixed rules](demo/simple_agent.py) replies. It uses the same tools and passes the same
 checks, but it understands only plain questions. For the real AI, set `ANTHROPIC_API_KEY` first.
 
-### The public demo
+### The live demo
 
-The same program with sample data, made for visitors: everybody gets a private copy without signing up, and it is deleted after
-30 minutes without use. Visitors can chat in the shop, write from a customer's phone and answer as staff.
+https://support-agent-web-whatsapp.onrender.com runs the same program with sample data, made for visitors: everybody gets a private copy
+without signing up, and it is deleted after 30 minutes without use. Visitors can chat in the shop, write from a customer's phone and answer as staff.
+
+To run it yourself:
 
 ```bash
 PYTHONPATH=src:. .venv/bin/python -m demo.live
 ```
 
-Open http://127.0.0.1:8053. It fits a free server with 512 MB of memory; [`render.yaml`](render.yaml) is ready for Render. With
+Open http://127.0.0.1:8053. It fits a free server with 512 MB of memory; [`render.yaml`](render.yaml) has the settings for Render. With
 `ANTHROPIC_API_KEY` set, Claude does the work, and all visitors together can spend at most `DEMO_DAILY_USD` per day (1 dollar).
 
 ## Set up for a client
@@ -184,7 +188,8 @@ PYTHONPATH=src:. .venv/bin/python -m scripts.evaluate
 
 It plays the same 30 conversations with the same checks and writes `docs/evaluation.md`. Read it before you quote a number.
 
-Also not tried yet: a live WhatsApp number, Slack, Google and Supabase, and the Docker build.
+Also not tried yet: a live WhatsApp number, Slack, Google and Supabase. The Docker image is built and tested on GitHub, but a full
+client installation with `docker compose` has not been run.
 
 ## Handover
 
