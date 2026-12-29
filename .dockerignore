@@ -1,0 +1,10 @@
+.env
+data/
+google-service-account.json
+__pycache__/
+*.egg-info/
+.venv/
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+build/

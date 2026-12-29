@@ -1,0 +1,128 @@
+[
+ {
+  "id": "cairn-2",
+  "name": "Cairn 2 tent",
+  "category": "Tents",
+  "price": 289.0,
+  "stock": 12,
+  "description": "A light two person tent for three seasons.",
+  "details": "Weight 1.9 kg. Packed size 45 x 15 cm. Waterproof to 3000 mm. Freestanding, two doors. Not made for snow."
+ },
+ {
+  "id": "cairn-3",
+  "name": "Cairn 3 tent",
+  "category": "Tents",
+  "price": 349.0,
+  "stock": 0,
+  "description": "The three person version of the Cairn, with a larger porch.",
+  "details": "Weight 2.5 kg. Packed size 48 x 18 cm. Waterproof to 3000 mm. Freestanding, two doors. Not made for snow."
+ },
+ {
+  "id": "blizzard-2",
+  "name": "Névé 2 winter tent",
+  "category": "Tents",
+  "price": 519.0,
+  "stock": 4,
+  "description": "A four season tent for wind and snow, for two people.",
+  "details": "Weight 3.1 kg. Five poles. Waterproof to 5000 mm. Snow skirt. Too warm for summer."
+ },
+ {
+  "id": "sentier-45",
+  "name": "Sentier 45 backpack",
+  "category": "Backpacks",
+  "price": 149.0,
+  "stock": 25,
+  "description": "A 45 litre backpack for trips of two to four days.",
+  "details": "Weight 1.4 kg. Adjustable back from 42 to 52 cm. Rain cover included. Fits a 3 litre water bladder."
+ },
+ {
+  "id": "sentier-75",
+  "name": "Sentier 75 backpack",
+  "category": "Backpacks",
+  "price": 199.0,
+  "stock": 7,
+  "description": "A 75 litre backpack for long treks.",
+  "details": "Weight 2.1 kg. Adjustable back from 44 to 56 cm. Rain cover included. Recommended load up to 22 kg."
+ },
+ {
+  "id": "ruisseau-20",
+  "name": "Ruisseau 20 day pack",
+  "category": "Backpacks",
+  "price": 69.0,
+  "stock": 40,
+  "description": "A 20 litre pack for day walks.",
+  "details": "Weight 0.6 kg. Accepted as cabin luggage by most airlines. No rain cover."
+ },
+ {
+  "id": "duvet-0",
+  "name": "Marmotte 0 sleeping bag",
+  "category": "Sleeping",
+  "price": 229.0,
+  "stock": 9,
+  "description": "A down sleeping bag, comfortable down to 0 °C.",
+  "details": "Weight 0.95 kg. Limit temperature -6 °C. Responsible down, 700 fill power. Fits people up to 1.90 m. Machine wash at 30 °C with down soap, then tumble dry on low."
+ },
+ {
+  "id": "synth-5",
+  "name": "Hérisson 5 sleeping bag",
+  "category": "Sleeping",
+  "price": 99.0,
+  "stock": 18,
+  "description": "A synthetic sleeping bag, comfortable down to 5 °C.",
+  "details": "Weight 1.35 kg. Limit temperature 0 °C. Keeps warm when damp. Fits people up to 1.95 m. Machine wash at 30 °C."
+ },
+ {
+  "id": "mat-r4",
+  "name": "Mousse R4 sleeping mat",
+  "category": "Sleeping",
+  "price": 119.0,
+  "stock": 15,
+  "description": "An insulated inflatable mat for three seasons.",
+  "details": "Weight 0.52 kg. R value 4.2. Thickness 8 cm. Repair kit included."
+ },
+ {
+  "id": "stove-one",
+  "name": "Braise One stove",
+  "category": "Cooking",
+  "price": 59.0,
+  "stock": 30,
+  "description": "A small gas stove for one or two people.",
+  "details": "Weight 85 g. Works with screw-on EN 417 cartridges. Boils one litre in 3.5 minutes. Gas is not included."
+ },
+ {
+  "id": "pot-set",
+  "name": "Popote Duo cook set",
+  "category": "Cooking",
+  "price": 45.0,
+  "stock": 22,
+  "description": "Two aluminium pots with folding handles.",
+  "details": "Capacity 1.2 and 0.8 litres. Weight 0.34 kg. Not suitable for induction or the dishwasher."
+ },
+ {
+  "id": "filter-1",
+  "name": "Source water filter",
+  "category": "Water",
+  "price": 42.0,
+  "stock": 0,
+  "description": "A squeeze filter for streams and lakes.",
+  "details": "Removes bacteria and parasites, not viruses. Lasts for 1000 litres. Must not freeze."
+ },
+ {
+  "id": "boots-gr",
+  "name": "GR Mid boots",
+  "category": "Shoes",
+  "price": 179.0,
+  "stock": 16,
+  "description": "Waterproof walking boots for marked trails.",
+  "details": "Sizes 36 to 47. They fit half a size small, so choose half a size larger. Can be resoled. Not made for crampons."
+ },
+ {
+  "id": "lamp-300",
+  "name": "Luciole 300 headlamp",
+  "category": "Accessories",
+  "price": 39.0,
+  "stock": 55,
+  "description": "A rechargeable headlamp.",
+  "details": "300 lumens. 5 hours at full power, 60 hours at low power. USB-C. Splash proof IPX4."
+ }
+]

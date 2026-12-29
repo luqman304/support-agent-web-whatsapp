@@ -1,0 +1,13 @@
+# The public demo. A client installation uses docker-compose.yml.
+services:
+  - type: web
+    name: support-agent-web-whatsapp
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /demo/health
+    envVars:
+      - key: ANTHROPIC_API_KEY # optional: without it, a simple program answers
+        sync: false
+      - key: DEMO_DAILY_USD
+        value: "1"

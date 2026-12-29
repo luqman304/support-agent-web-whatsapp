@@ -1,0 +1,5 @@
+{
+ "note": "Run against the local sandbox with real Postgres, the real search model and the sample shop. The AI is a stand-in that follows a script, so this checks the flow and the rules, not the quality of the replies.",
+ "result": "Policy: 10 of 10. Order: 6 of 6. Order, wrong details: 2 of 2. Out of scope: 6 of 6. Lead: 3 of 3. Handoff: 3 of 3.",
+ "slowest_handoff_message_seconds": 0.02
+}

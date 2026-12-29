@@ -1,0 +1,39 @@
+{
+ "sample_data": true,
+ "business": { "name": "Rocaille", "what": "a small online shop for hiking and camping gear" },
+ "timezone": "Europe/Paris",
+ "model": "claude-opus-5-6",
+ "effort": "low",
+ "price_per_million": { "input": 4, "output": 20, "cache_read": 0.2, "cache_write": 5 },
+ "daily_budget_usd": 20,
+ "default_language": "en",
+ "discount_code": "SENTIER10",
+ "discount": { "en": "10% off one order", "fr": "10 % de remise sur une commande" },
+ "handoff_promise": { "en": "A colleague answers within one working day.", "fr": "Un collègue répond sous un jour ouvré." },
+ "hours": {
+  "mon": [["09:00", "12:30"], ["14:00", "18:00"]], "tue": [["09:00", "12:30"], ["14:00", "18:00"]], "wed": [["09:00", "12:30"], ["14:00", "18:00"]],
+  "thu": [["09:00", "12:30"], ["14:00", "18:00"]], "fri": [["09:00", "12:30"], ["14:00", "17:00"]], "sat": [], "sun": []
+ },
+ "closed_dates": ["2026-12-25", "2027-01-01"],
+ "booking": { "minimum_notice_minutes": 120, "days_ahead": 14, "slot_step_minutes": 30, "minutes": 20 },
+ "limits": { "message_characters": 2000, "messages_per_hour": 40, "chats_per_hour": 20, "wrong_details_per_hour": 5, "attempts_to_misuse": 5 },
+ "rating_after_minutes": 10,
+ "new_chat_after_hours": 72,
+ "keep_days": 180,
+ "suggestions": {
+  "en": ["Where is my order?", "How long do I have to return something?", "I want to talk to a person"],
+  "fr": ["Où en est ma commande ?", "Combien de temps ai-je pour un retour ?", "Je veux parler à une personne"]
+ },
+ "texts": {
+  "welcome": { "en": "Hello! I am the automated assistant of Rocaille. I can answer questions about products and policies, look up an order or book a call. Please do not send card numbers.", "fr": "Bonjour ! Je suis l'assistant automatique de Rocaille. Je réponds aux questions sur les produits et les conditions, je retrouve une commande ou je réserve un appel. N'envoyez pas de numéro de carte." },
+  "unsure": { "en": "I am not sure about this one, and I do not want to guess. Shall I pass your question to a colleague? If so, please give me your email address or phone number.", "fr": "Je n'en suis pas sûr et je ne veux pas deviner. Voulez-vous que je transmette votre question à un collègue ? Si oui, donnez-moi votre e-mail ou votre numéro de téléphone." },
+  "unavailable": { "en": "Sorry, I cannot answer right now. I have passed your message to a colleague. If you have not done so yet, please leave your email address or phone number here.", "fr": "Désolé, je ne peux pas répondre pour le moment. J'ai transmis votre message à un collègue. Si ce n'est pas encore fait, laissez ici votre e-mail ou votre numéro de téléphone." },
+  "closed": { "en": "I am ending this chat here. For help, please write to hello@rocaille.example.", "fr": "Je termine cette conversation ici. Pour toute aide, écrivez à hello@rocaille.example." },
+  "slow_down": { "en": "That is a lot of messages. Please try again in an hour, or write to hello@rocaille.example.", "fr": "Cela fait beaucoup de messages. Réessayez dans une heure ou écrivez à hello@rocaille.example." },
+  "linked": { "en": "You are connected. We continue your chat here. What would you like to know?", "fr": "C'est connecté. Nous continuons votre conversation ici. Que souhaitez-vous savoir ?" },
+  "code_expired": { "en": "This code is no longer valid, but you can ask me here directly. What would you like to know?", "fr": "Ce code n'est plus valable, mais vous pouvez me poser votre question ici. Que souhaitez-vous savoir ?" },
+  "rate": { "en": "Did this chat help you?", "fr": "Cette conversation vous a-t-elle aidé ?" },
+  "thanks": { "en": "Thank you!", "fr": "Merci !" },
+  "source": { "en": "Source", "fr": "Source" }
+ }
+}

@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env: { FASTEMBED_CACHE: "${{ github.workspace }}/.cache/search-model" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.11", cache: pip }
+      - uses: actions/cache@v4
+        with: { path: .cache/search-model, key: search-model-1 }
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+  image:
+    # The public demo has to fit a free server: 512 MB and a tenth of a processor.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t support-demo .
+      - run: docker run -d --name demo -p 10000:10000 --memory 512m --cpus 0.1 support-demo
+      - run: for i in $(seq 240); do curl -fs localhost:10000/demo/health | grep '"ok"' && exit 0; sleep 1; done; docker logs demo; exit 1
+      - name: Six visitors, each with a private copy
+        run: python3 demo/check.py http://localhost:10000 6
+      - run: docker stats --no-stream demo; test "$(docker inspect -f '{{.State.OOMKilled}}' demo)" = false

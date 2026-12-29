@@ -1,0 +1,51 @@
+services:
+  app:
+    build:
+      context: .
+      target: app # without the demo
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      GOOGLE_SERVICE_ACCOUNT_FILE: /run/google.json
+    volumes:
+      - ${GOOGLE_SERVICE_ACCOUNT_FILE:-./google-service-account.json}:/run/google.json:ro
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${PUBLIC_URL:?set PUBLIC_URL in .env} --to app:8000
+    volumes:
+      - caddy:/data
+
+  # Only without Supabase:            docker compose --profile database up -d
+  db:
+    image: pgvector/pgvector:pg16
+    profiles: [database]
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+    volumes:
+      - db:/var/lib/postgresql/data
+
+  # Only for the demo, the sample shop: docker compose --profile demo up -d
+  shop:
+    build:
+      context: .
+      target: app # without the demo
+    profiles: [demo]
+    environment:
+      AGENT_URL: ${PUBLIC_URL}
+    ports: ["127.0.0.1:8032:8032"]
+    command: uvicorn shop.site:app --host 0.0.0.0 --port 8032
+  orders:
+    build:
+      context: .
+      target: app # without the demo
+    profiles: [demo]
+    environment:
+      ORDER_API_KEY: ${ORDER_API_KEY:-}
+    ports: ["127.0.0.1:8031:8031"]
+    command: uvicorn shop.orders_api:app --host 0.0.0.0 --port 8031
+volumes:
+  caddy:
+  db:
